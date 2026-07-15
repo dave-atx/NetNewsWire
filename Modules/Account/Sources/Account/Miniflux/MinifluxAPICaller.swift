@@ -25,6 +25,9 @@ import Secrets
 	/// For /v1/entries/ids and batch starred updates.
 	private static let entryIDsMinimumVersion = MinifluxVersion(2, 3, 2)
 
+	private static let feedFieldsQueryItem = URLQueryItem(name: QueryName.fields, value: "id,feed_url,site_url,title,category.id,category.title")
+	private static let entryFieldsQueryItem = URLQueryItem(name: QueryName.fields, value: "id,feed_id,title,url,author,content,published_at,enclosures.url,enclosures.mime_type,enclosures.size,status,starred")
+
 	private let session = URLSession.makeWebserviceSession()
 	private var suspended = false
 
@@ -134,7 +137,7 @@ import Secrets
 	}
 
 	func retrieveFeeds() async throws -> [MinifluxFeed] {
-		try await fetch("feeds")
+		try await fetch("feeds", query: [Self.feedFieldsQueryItem])
 	}
 
 	/// Miniflux has no error code for an existing feed, so the error message text is the only way to tell.
@@ -161,7 +164,7 @@ import Secrets
 	}
 
 	func retrieveFeed(feedID: Int) async throws -> MinifluxFeed {
-		try await fetch("feeds/\(feedID)")
+		try await fetch("feeds/\(feedID)", query: [Self.feedFieldsQueryItem])
 	}
 
 	func renameFeed(feedID: Int, title: String) async throws {
@@ -195,7 +198,7 @@ import Secrets
 	/// Returns `nil` if the entry has been removed server-side.
 	func retrieveEntry(entryID: Int) async throws -> MinifluxEntry? {
 		do {
-			return try await fetch("entries/\(entryID)")
+			return try await fetch("entries/\(entryID)", query: [Self.entryFieldsQueryItem])
 		} catch {
 			if case WebserviceError.httpError(let status, _) = error, status == HTTPResponseCode.notFound {
 				return nil
@@ -245,6 +248,7 @@ private extension MinifluxAPICaller {
 		static let afterEntryID = "after_entry_id"
 		static let changedAfter = "changed_after"
 		static let direction = "direction"
+		static let fields = "fields"
 		static let limit = "limit"
 		static let offset = "offset"
 		static let order = "order"
@@ -373,6 +377,7 @@ private extension MinifluxAPICaller {
 
 	static func entriesPageQueryItems(offset: Int) -> [URLQueryItem] {
 		[
+			entryFieldsQueryItem,
 			URLQueryItem(name: QueryName.order, value: QueryValue.id),
 			URLQueryItem(name: QueryName.direction, value: QueryValue.ascending),
 			URLQueryItem(name: QueryName.limit, value: String(entriesPageSize)),
