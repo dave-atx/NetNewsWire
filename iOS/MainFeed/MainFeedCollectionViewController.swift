@@ -40,7 +40,6 @@ final class MainFeedCollectionViewController: UICollectionViewController, Undoab
 	private static let mutedUnreadFeedIcon = symbolIcon(Assets.Images.unreadFeed, color: SelectionColor.mutedAccentMark)
 	private static let mutedFolderIcon = symbolIcon(Assets.Images.mainFolder, color: SelectionColor.mutedAccentMark)
 
-	private let keyboardManager = KeyboardManager(type: .sidebar)
 	override var keyCommands: [UIKeyCommand]? {
 
 		// If the first responder is the WKWebView (ArticleWebView) we don’t want to supply any keyboard
@@ -50,7 +49,7 @@ final class MainFeedCollectionViewController: UICollectionViewController, Undoab
 			return nil
 		}
 
-		return keyboardManager.keyCommands
+		return AppCommands.keyCommands(for: .sidebar)
 	}
 
 	override var canBecomeFirstResponder: Bool {
@@ -650,10 +649,6 @@ final class MainFeedCollectionViewController: UICollectionViewController, Undoab
 		coordinator.navigateToTimeline()
 	}
 
-	@objc func openInBrowser(_ sender: Any?) {
-		coordinator.showBrowserForCurrentFeed()
-	}
-
 	@objc func selectNextDown(_ sender: Any?) {
 		coordinator.selectNextFeed()
 	}
@@ -666,11 +661,16 @@ final class MainFeedCollectionViewController: UICollectionViewController, Undoab
 		coordinator.showFeedInspector()
 	}
 
-	// Menu items and key commands for these go on to RootSplitViewController,
-	// which knows when they're unavailable.
 	override func canPerformAction(_ action: Selector, withSender sender: Any?) -> Bool {
-		if sender is UICommand, action == #selector(markAllAsRead(_:)) || action == #selector(showFeedInspector(_:)) {
-			return false
+		switch action {
+		case #selector(markAllAsRead(_:)), #selector(showFeedInspector(_:)):
+			// Menu items and key commands for these go on to RootSplitViewController,
+			// which knows when they're unavailable.
+			if sender is UICommand {
+				return false
+			}
+		default:
+			break
 		}
 		return super.canPerformAction(action, withSender: sender)
 	}

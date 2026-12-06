@@ -147,9 +147,11 @@ final class MainTimelineViewController: UIViewController, UndoableCommandRunner 
 		// If the first responder is the WKWebView (ArticleWebView) we don’t want to supply any keyboard
 		// commands that the system is looking for by going up the responder chain. They will interfere with
 		// the WKWebViews built in hardware keyboard shortcuts, specifically the up and down arrow keys.
-		guard let current = UIResponder.currentFirstResponder, !(current is ArticleWebView) else { return nil }
+		guard let current = UIResponder.currentFirstResponder, !(current is ArticleWebView) else {
+			return nil
+		}
 
-		return keyboardManager.keyCommands
+		return AppCommands.keyCommands(for: .timeline)
 	}
 	override var canBecomeFirstResponder: Bool {
 		true
@@ -170,7 +172,6 @@ final class MainTimelineViewController: UIViewController, UndoableCommandRunner 
 
 	// MARK: Private Constants
 	private let searchController = UISearchController(searchResultsController: nil)
-	private let keyboardManager = KeyboardManager(type: .timeline)
 	private static let logger = Logger(subsystem: Logger.nnwSubsystem, category: "MainTimelineViewController")
 	/// Cells queued within this interval, such as for several thumbnail downloads that failed, are reloaded together.
 	private static let cellReloadDelay: TimeInterval = 0.1
@@ -494,7 +495,7 @@ final class MainTimelineViewController: UIViewController, UndoableCommandRunner 
 	override func canPerformAction(_ action: Selector, withSender sender: Any?) -> Bool {
 		if sender is UICommand {
 			switch action {
-			case #selector(showFeedInspector(_:)), #selector(openInBrowser(_:)), #selector(markAllAsRead(_:) as (Any?) -> Void), #selector(nextUnread(_:)):
+			case #selector(showFeedInspector(_:)), #selector(markAllAsRead(_:) as (Any?) -> Void), #selector(nextUnread(_:)):
 				return false
 			default:
 				break
@@ -504,16 +505,6 @@ final class MainTimelineViewController: UIViewController, UndoableCommandRunner 
 	}
 
 	// MARK: - IBActions
-
-	@objc func openInBrowser(_ sender: Any?) {
-		assert(coordinator != nil)
-		coordinator?.showBrowserForCurrentArticle()
-	}
-
-	@objc func openInAppBrowser(_ sender: Any?) {
-		assert(coordinator != nil)
-		coordinator?.showInAppBrowser()
-	}
 
 	@IBAction func toggleFilter(_ sender: Any) {
 		assert(coordinator != nil)
