@@ -300,6 +300,12 @@
     "Collapse" : {
       "comment" : "Collapse"
     },
+    "Collapse All" : {
+      "comment" : "Collapse All"
+    },
+    "Collapse Selected Row" : {
+      "comment" : "Collapse Selected Row"
+    },
     "Collapsed" : {
       "comment" : "Collapsed"
     },
@@ -499,6 +505,12 @@
     "Expand" : {
       "comment" : "Expand"
     },
+    "Expand All" : {
+      "comment" : "Expand All"
+    },
+    "Expand Selected Row" : {
+      "comment" : "Expand Selected Row"
+    },
     "Expanded" : {
       "comment" : "Expanded"
     },
@@ -507,6 +519,9 @@
     },
     "Export Subscriptions" : {
       "comment" : "Export Subscriptions"
+    },
+    "Export Subscriptions…" : {
+      "comment" : "Export Subscriptions…"
     },
     "Export to:" : {
       "comment" : "Export OPML"
@@ -550,11 +565,20 @@
     "Filter Read Feeds" : {
       "comment" : "Filter Read Feeds"
     },
+    "Find" : {
+      "comment" : "Find"
+    },
     "Find in Article" : {
       "comment" : "Find in Article"
     },
+    "Find Next" : {
+      "comment" : "Find Next"
+    },
     "Find out more" : {
       "comment" : "Find out more"
+    },
+    "Find Previous" : {
+      "comment" : "Find Previous"
     },
     "Find Out More" : {
       "comment" : "Find Out More"
@@ -606,6 +630,15 @@
     },
     "Go to Feed" : {
       "comment" : "Go to Feed"
+    },
+    "Go to Next Feed" : {
+      "comment" : "Go to Next Feed"
+    },
+    "Go to Previous Feed" : {
+      "comment" : "Go to Previous Feed"
+    },
+    "Go to Previous Unread" : {
+      "comment" : "Go to Previous Unread"
     },
     "Go To Settings" : {
       "comment" : "Go To Settings"
@@ -696,6 +729,9 @@
     },
     "Import Subscriptions" : {
       "comment" : "Import Subscriptions"
+    },
+    "Import Subscriptions…" : {
+      "comment" : "Import Subscriptions…"
     },
     "Import Theme" : {
       "comment" : "Import Theme"
@@ -792,6 +828,9 @@
     "Mark All as Read in “%@”" : {
       "comment" : "Command"
     },
+    "Mark All as Read in Timeline and Go To Next Unread" : {
+      "comment" : "Mark All as Read in Timeline and Go To Next Unread"
+    },
     "Mark Article Unread" : {
       "comment" : "Mark Article Unread"
     },
@@ -810,6 +849,9 @@
     "Mark Below as Read" : {
       "comment" : "Command"
     },
+    "Mark Older as Read" : {
+      "comment" : "Mark Older as Read"
+    },
     "Mark Read" : {
       "comment" : "command"
     },
@@ -818,6 +860,9 @@
     },
     "Mark Unread" : {
       "comment" : "command"
+    },
+    "Mark Unread and Go To Next Unread" : {
+      "comment" : "Mark Unread and Go To Next Unread"
     },
     "Mark Unstarred" : {
       "comment" : "command"
@@ -863,6 +908,15 @@
     },
     "Name:" : {
 
+    },
+    "Navigate to Detail" : {
+      "comment" : "Navigate to Detail"
+    },
+    "Navigate to Feeds" : {
+      "comment" : "Navigate to Feeds"
+    },
+    "Navigate to Timeline" : {
+      "comment" : "Navigate to Timeline"
     },
     "NetNewsWire 7 is dedicated to everyone working to save democracy in the United States and around the world." : {
       "comment" : "A dedication to those working to save democracy.",
@@ -964,6 +1018,9 @@
     },
     "Open Home Page" : {
       "comment" : "Command"
+    },
+    "Open In App Browser" : {
+      "comment" : "Open In App Browser"
     },
     "Open in Browser" : {
       "comment" : "Command"
@@ -1129,6 +1186,9 @@
     },
     "Scroll Down" : {
       "comment" : "Scroll Down"
+    },
+    "Scroll or Go to Next Unread" : {
+      "comment" : "Scroll or Go to Next Unread"
     },
     "Scroll Up" : {
       "comment" : "Scroll Up"
@@ -1600,6 +1660,9 @@
     },
     "Validate Feed" : {
       "comment" : "Validate Feed"
+    },
+    "View" : {
+      "comment" : "View"
     },
     "Waiting for access to Feedly" : {
       "comment" : "Alert title when adding a Feedly account and waiting for authorization from the user."
