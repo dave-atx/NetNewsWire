@@ -117,9 +117,8 @@ final class ArticleViewController: UIViewController {
 
 	var restoreState: State?
 
-	private let keyboardManager = KeyboardManager(type: .detail)
 	override var keyCommands: [UIKeyCommand]? {
-		return keyboardManager.keyCommands
+		AppCommands.keyCommands(for: .detail)
 	}
 	override var canBecomeFirstResponder: Bool {
 		true
@@ -405,7 +404,7 @@ final class ArticleViewController: UIViewController {
 		currentWebViewController?.showActivityDialog(popOverBarButtonItem: actionBarButtonItem)
 	}
 
-	@objc func toggleReaderView(_ sender: Any?) {
+	func toggleReaderView() {
 		currentWebViewController?.toggleArticleExtractor()
 	}
 
@@ -454,10 +453,6 @@ final class ArticleViewController: UIViewController {
 		currentWebViewController?.openInAppBrowser()
 	}
 
-	func openInSafariViewController() {
-		currentWebViewController?.openInSafariViewController()
-	}
-
 	func setScrollPosition(isShowingExtractedArticle: Bool, articleWindowScrollY: Int) {
 		currentWebViewController?.setScrollPosition(isShowingExtractedArticle: isShowingExtractedArticle, articleWindowScrollY: articleWindowScrollY)
 	}
@@ -499,9 +494,9 @@ extension ArticleViewController {
 		if action == #selector(find(_:)) || action == #selector(findNext(_:)) || action == #selector(findPrevious(_:)) {
 			return currentWebViewController?.findInteraction != nil
 		}
-		// Menu items and key commands for these go on to RootSplitViewController,
-		// which disables them with no article selected and keeps their titles current.
-		if sender is UICommand, action == #selector(toggleRead(_:)) || action == #selector(toggleReaderView(_:)) {
+		// Menu items and key commands for this go on to RootSplitViewController,
+		// which disables it with no article selected and keeps its title current.
+		if sender is UICommand, action == #selector(toggleRead(_:)) {
 			return false
 		}
 		return super.canPerformAction(action, withSender: sender)

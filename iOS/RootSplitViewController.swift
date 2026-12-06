@@ -8,6 +8,7 @@
 
 import UIKit
 import Account
+import Articles
 
 final class RootSplitViewController: UISplitViewController {
 
@@ -15,6 +16,10 @@ final class RootSplitViewController: UISplitViewController {
 
 	/// True during rotation, window resizes, and background snapshots, when UIKit changes the display mode on its own.
 	private(set) var isTransitioningSize = false
+
+	override var keyCommands: [UIKeyCommand]? {
+		AppCommands.keyCommands(for: .global)
+	}
 
 	override var prefersStatusBarHidden: Bool {
 		return coordinator.prefersStatusBarHidden
@@ -87,10 +92,6 @@ final class RootSplitViewController: UISplitViewController {
 		coordinator.selectNextUnread()
 	}
 
-	@objc func markRead(_ sender: Any?) {
-		coordinator.markAsReadForCurrentArticle()
-	}
-
 	@objc func markUnreadAndGoToNextUnread(_ sender: Any?) {
 		coordinator.markAsUnreadForCurrentArticle()
 		coordinator.selectNextUnread()
@@ -124,10 +125,6 @@ final class RootSplitViewController: UISplitViewController {
 		coordinator.markBelowAsRead()
 	}
 
-	@objc func markUnread(_ sender: Any?) {
-		coordinator.markAsUnreadForCurrentArticle()
-	}
-
 	@objc func goToPreviousSubscription(_ sender: Any?) {
 		coordinator.selectPrevFeed()
 	}
@@ -137,17 +134,14 @@ final class RootSplitViewController: UISplitViewController {
 	}
 
 	@objc func openInBrowser(_ sender: Any?) {
-		coordinator.openCurrentArticleLink()
+		coordinator.showBrowserForCurrentArticleOrFeed()
 	}
 
-	/// The Article menu's Open in Browser has its own action because the sidebar has
-	/// its own openInBrowser (B opens the selected feed's home page there).
+	/// The Article menu's Open in Browser is about the article, so it has its own action
+	/// and stays disabled with nothing selected. The B shortcut above is the one that
+	/// falls back to the feed.
 	@objc func openArticleInBrowser(_ sender: Any?) {
-		coordinator.openCurrentArticleLink()
-	}
-
-	@objc func openInBrowserUsingOppositeOfSettings(_ sender: Any?) {
-		coordinator.openCurrentArticleLink(invertingBrowserPreference: true)
+		coordinator.showBrowserForCurrentArticle()
 	}
 
 	@objc func openInAppBrowser(_ sender: Any?) {
@@ -172,10 +166,12 @@ final class RootSplitViewController: UISplitViewController {
 
 	@objc func toggleReadFeedsFilter(_ sender: Any?) {
 		coordinator.toggleReadFeedsFilter()
+		UIMenuSystem.main.setNeedsRebuild()
 	}
 
 	@objc func toggleReadArticlesFilter(_ sender: Any?) {
 		coordinator.toggleReadArticlesFilter()
+		UIMenuSystem.main.setNeedsRebuild()
 	}
 
 	@objc func refresh(_ sender: Any?) {
@@ -223,25 +219,44 @@ final class RootSplitViewController: UISplitViewController {
 		}
 	}
 
+	@objc func markOlderArticlesAsRead(_ sender: Any?) {
+		if coordinator.sortDirection == .orderedDescending {
+			coordinator.markBelowAsRead()
+		} else {
+			coordinator.markAboveAsRead()
+		}
+	}
+
+	@objc func openInBrowserUsingOppositeOfSettings(_ sender: Any?) {
+		coordinator.openInBrowserUsingOppositeOfSettings()
+	}
+
 	@objc func sortByNewestArticleOnTop(_ sender: Any?) {
 		AppDefaults.timelineSortDirection = .orderedDescending
+		UIMenuSystem.main.setNeedsRebuild()
 	}
 
 	@objc func sortByOldestArticleOnTop(_ sender: Any?) {
 		AppDefaults.timelineSortDirection = .orderedAscending
+		UIMenuSystem.main.setNeedsRebuild()
 	}
 
 	@objc func groupByFeedToggled(_ sender: Any?) {
 		AppDefaults.timelineGroupByFeed.toggle()
+		UIMenuSystem.main.setNeedsRebuild()
 	}
 
 	@objc func showFeedInspector(_ sender: Any?) {
 		coordinator.showFeedInspector()
 	}
 
+	@objc func showCurrentActivity(_ sender: Any?) {
+		coordinator.showCurrentActivity()
+	}
+
 	// Find in Article works from any column, not just when the article has focus.
 	override func find(_ sender: Any?) {
-		coordinator.findInArticle()
+		coordinator.beginFindInArticle()
 	}
 
 	override func findNext(_ sender: Any?) {
@@ -250,6 +265,18 @@ final class RootSplitViewController: UISplitViewController {
 
 	override func findPrevious(_ sender: Any?) {
 		coordinator.findPreviousInArticle()
+	}
+
+	@objc func importOPML(_ sender: Any?) {
+		coordinator.importOPML()
+	}
+
+	@objc func exportOPML(_ sender: Any?) {
+		coordinator.exportOPML()
+	}
+
+	@objc func shareArticle(_ sender: Any?) {
+		coordinator.showActivityDialogForCurrentArticle()
 	}
 
 	// MARK: - Mark All as Read Confirmation
@@ -268,19 +295,28 @@ final class RootSplitViewController: UISplitViewController {
 
 	// MARK: - Menu Validation
 
-	/// The open-link commands follow the Open Links in NetNewsWire setting, so their titles do too.
-	private static func openLinkTitle(useSystemBrowser: Bool) -> String {
-		useSystemBrowser ?
-			NSLocalizedString("Open in Browser", comment: "Command") :
-			NSLocalizedString("Open in NetNewsWire", comment: "Command")
+	/// The open-in-browser commands work on the current article, or, with none selected,
+	/// on the selected feed's home page.
+	private var hasSomethingToOpen: Bool {
+		coordinator.currentArticle != nil || coordinator.currentFeedHomePageURL != nil
 	}
 
 	override func canPerformAction(_ action: Selector, withSender sender: Any?) -> Bool {
 		switch action {
-		case #selector(toggleRead(_:)), #selector(toggleStarred(_:)), #selector(toggleReaderView(_:)),
-			 #selector(find(_:)), #selector(findNext(_:)), #selector(findPrevious(_:)),
-			 #selector(openInBrowser(_:)), #selector(openArticleInBrowser(_:)), #selector(openInBrowserUsingOppositeOfSettings(_:)):
+		case #selector(toggleRead(_:)), #selector(toggleStarred(_:)),
+			 #selector(markUnreadAndGoToNextUnread(_:)), #selector(toggleReaderView(_:)),
+			 #selector(find(_:)), #selector(findNext(_:)), #selector(findPrevious(_:)):
 			return coordinator.currentArticle != nil
+		case #selector(shareArticle(_:)):
+			return coordinator.currentArticle?.preferredLink != nil
+		case #selector(openArticleInBrowser(_:)):
+			return coordinator.currentArticle != nil && coordinator.canOpenBrowser()
+		case #selector(openInBrowserUsingOppositeOfSettings(_:)):
+			return coordinator.currentArticle != nil && coordinator.canOpenBrowser(invertBrowserPreference: true)
+		case #selector(openInBrowser(_:)):
+			return hasSomethingToOpen && coordinator.canOpenBrowser()
+		case #selector(openInAppBrowser(_:)):
+			return hasSomethingToOpen && !coordinator.isShowingInAppBrowser
 		case #selector(markAboveAsRead(_:)):
 			guard let currentArticle = coordinator.currentArticle else {
 				return false
@@ -291,10 +327,25 @@ final class RootSplitViewController: UISplitViewController {
 				return false
 			}
 			return coordinator.canMarkBelowAsRead(for: currentArticle)
+		case #selector(markOlderArticlesAsRead(_:)):
+			guard let currentArticle = coordinator.currentArticle else {
+				return false
+			}
+			if coordinator.sortDirection == .orderedDescending {
+				return coordinator.canMarkBelowAsRead(for: currentArticle)
+			} else {
+				return coordinator.canMarkAboveAsRead(for: currentArticle)
+			}
 		case #selector(nextUnread(_:)):
 			return coordinator.isNextUnreadAvailable
+		case #selector(scrollOrGoToNextUnread(_:)):
+			return coordinator.currentArticle != nil || coordinator.isNextUnreadAvailable
 		case #selector(markAllAsRead(_:)):
 			return coordinator.isTimelineUnreadAvailable
+		case #selector(markAllAsReadAndGoToNextUnread(_:)):
+			// Stays enabled with a fully-read timeline: the action falls back to
+			// going to the next unread article elsewhere.
+			return coordinator.isTimelineUnreadAvailable || coordinator.isNextUnreadAvailable
 		case #selector(showFeedInspector(_:)):
 			return coordinator.timelineFeed is Feed || coordinator.currentArticle?.feed != nil
 		case #selector(goToToday(_:)):
@@ -320,10 +371,6 @@ final class RootSplitViewController: UISplitViewController {
 			command.title = coordinator.currentArticle?.status.starred ?? false ?
 				NSLocalizedString("Mark as Unstarred", comment: "Command") :
 				NSLocalizedString("Mark as Starred", comment: "Command")
-		case #selector(openArticleInBrowser(_:)):
-			command.title = Self.openLinkTitle(useSystemBrowser: AppDefaults.useSystemBrowser)
-		case #selector(openInBrowserUsingOppositeOfSettings(_:)):
-			command.title = Self.openLinkTitle(useSystemBrowser: !AppDefaults.useSystemBrowser)
 		case #selector(groupByFeedToggled(_:)):
 			command.state = AppDefaults.timelineGroupByFeed ? .on : .off
 		case #selector(sortByNewestArticleOnTop(_:)):
