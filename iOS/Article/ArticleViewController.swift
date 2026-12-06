@@ -119,9 +119,8 @@ final class ArticleViewController: UIViewController {
 
 	var restoreState: State?
 
-	private let keyboardManager = KeyboardManager(type: .detail)
 	override var keyCommands: [UIKeyCommand]? {
-		return keyboardManager.keyCommands
+		AppCommands.keyCommands(for: .detail)
 	}
 	override var canBecomeFirstResponder: Bool {
 		true
@@ -456,10 +455,6 @@ final class ArticleViewController: UIViewController {
 
 	func openInAppBrowser() {
 		currentWebViewController?.openInAppBrowser()
-	}
-
-	func openInSafariViewController() {
-		currentWebViewController?.openInSafariViewController()
 	}
 
 	func setScrollPosition(isShowingExtractedArticle: Bool, articleWindowScrollY: Int) {
