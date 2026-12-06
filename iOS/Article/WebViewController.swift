@@ -410,16 +410,6 @@ final class WebViewController: UIViewController {
 	}
 
 	func openInAppBrowser() {
-		guard let url = article?.preferredURL else { return }
-		if AppDefaults.useSystemBrowser {
-			UIApplication.shared.open(url, options: [:])
-		} else {
-			openURLInSafariViewController(url)
-		}
-	}
-
-	/// Opens the article in Safari View Controller, whatever the Open Links in NetNewsWire setting says.
-	func openInSafariViewController() {
 		guard let url = article?.preferredURL else {
 			return
 		}
