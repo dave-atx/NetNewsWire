@@ -22,7 +22,7 @@ INSTALLED_APP="$INSTALL_DIR/$APP_NAME"
 # Release builds use their own DerivedData; Debug builds share Xcode's so they stay incremental.
 RELEASE_DERIVED_DATA="$HOME/Library/Developer/Xcode/DerivedData/NetNewsWire-dave-release"
 BACKUP_DIR="$HOME/Library/Application Support/NetNewsWire Install Backups"
-BACKUPS_TO_KEEP=5
+BACKUPS_TO_KEEP=3
 LOG_DIR="$HOME/Library/Logs/NetNewsWire dave-install"
 TESTFLIGHT_TAG_PREFIX="dave-testflight-"
 LSREGISTER="/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister"
@@ -312,19 +312,28 @@ check_install_permissions() {
 	SUDO="sudo"
 }
 
+# True if the Mac app is running. pgrep also matches the iOS app in a simulator, which can't be quit this way.
+mac_app_is_running() {
+	local pid
+	for pid in $(pgrep -x NetNewsWire); do
+		[[ "$(ps -o comm= -p "$pid")" == */CoreSimulator/* ]] || return 0
+	done
+	return 1
+}
+
 quit_running_app() {
-	if ! pgrep -xq NetNewsWire; then
+	if ! mac_app_is_running; then
 		return
 	fi
 	gum confirm "NetNewsWire is running. Quit it?" --affirmative "Quit it" --negative "Abort" || die "Aborted: NetNewsWire still running"
 
 	osascript -e 'tell application "NetNewsWire" to quit' >/dev/null 2>&1
 	local waited=0
-	while pgrep -xq NetNewsWire && ((waited < 30)); do
+	while mac_app_is_running && ((waited < 30)); do
 		sleep 0.5
 		waited=$((waited + 1))
 	done
-	if pgrep -xq NetNewsWire; then
+	if mac_app_is_running; then
 		die "NetNewsWire didn't quit"
 	fi
 	success "✓ Quit NetNewsWire"
