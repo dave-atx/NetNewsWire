@@ -64,7 +64,7 @@ final class MainTimelineCell: UICollectionViewListCell {
 		guard layoutAttributes.frame.width > 0 else {
 			return layoutAttributes
 		}
-		let layout = updatedLayout(width: layoutAttributes.frame.width)
+		let layout = updatedLayout(width: contentViewWidth(in: layoutAttributes.frame))
 		layoutAttributes.frame.size.height = layout.height
 		return layoutAttributes
 	}
@@ -171,6 +171,15 @@ private extension MainTimelineCell {
 		}
 		indicatorView.isHidden = true
 		thumbnailView.isHidden = true
+	}
+
+	/// The content view is inset by the part of the safe area the cell overlaps, as on the iPhone Duo’s outer screen, where the vertical bar takes the trailing edge. Uses the collection view’s safe area, since the cell’s own can be out of date while rotating.
+	func contentViewWidth(in frame: CGRect) -> CGFloat {
+		guard let collectionView = superview as? UICollectionView else {
+			return frame.width
+		}
+		let safeBounds = collectionView.bounds.inset(by: collectionView.safeAreaInsets)
+		return min(frame.maxX, safeBounds.maxX) - max(frame.minX, safeBounds.minX)
 	}
 
 	func updatedLayout(width: CGFloat) -> MainTimelineCellLayout {
