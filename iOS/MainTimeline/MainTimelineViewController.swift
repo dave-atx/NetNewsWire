@@ -53,6 +53,8 @@ final class MainTimelineViewController: UIViewController, UndoableCommandRunner 
 	private var scrolledPastFooterHeight: CGFloat = 0
 	/// The article whose row was just swiped to change its status.
 	private var swipedArticleID: String?
+	/// The row to keep in place, and its distance from the top, while the sidebar shows or hides.
+	private var scrollAnchor: (article: Article, distanceFromTop: CGFloat)?
 	private lazy var feedTapGestureRecognizer = UITapGestureRecognizer(target: self, action: #selector(showFeedInspector(_:)))
 	private lazy var filterButton = UIBarButtonItem(image: Assets.Images.filter, style: .plain, target: self, action: #selector(toggleFilter(_:)))
 	private lazy var nextUnreadButton = UIBarButtonItem(image: Assets.Images.nextUnread, style: .plain, target: self, action: #selector(nextUnread(_:)))
@@ -275,6 +277,9 @@ final class MainTimelineViewController: UIViewController, UndoableCommandRunner 
 		super.viewDidLayoutSubviews()
 		updateToolbarProgressView()
 		updateNextUnreadFooterHeight()
+		if let scrollAnchor {
+			scrollArticle(scrollAnchor.article, toDistanceFromTop: scrollAnchor.distanceFromTop)
+		}
 		coordinator?.timelineDidLayout()
 	}
 
@@ -869,16 +874,18 @@ extension MainTimelineViewController {
 			return
 		}
 		let distanceFromTop = frame.minY - visibleBounds.minY
+		// Put the row back each time the timeline lays out at its new width, so no frame shows it moved.
+		scrollAnchor = (article, distanceFromTop)
+		let finish = { [weak self] in
+			self?.scrollArticle(article, toDistanceFromTop: distanceFromTop)
+			self?.scrollAnchor = nil
+		}
 		if let transitionCoordinator {
-			transitionCoordinator.animate(alongsideTransition: { [weak self] _ in
-				self?.scrollArticle(article, toDistanceFromTop: distanceFromTop)
-			}, completion: { [weak self] _ in
-				self?.scrollArticle(article, toDistanceFromTop: distanceFromTop)
-			})
-		} else {
-			DispatchQueue.main.async { [weak self] in
-				self?.scrollArticle(article, toDistanceFromTop: distanceFromTop)
+			transitionCoordinator.animate(alongsideTransition: nil) { _ in
+				finish()
 			}
+		} else {
+			DispatchQueue.main.async(execute: finish)
 		}
 	}
 
@@ -893,6 +900,11 @@ extension MainTimelineViewController {
 		let insets = collectionView.adjustedContentInset
 		let maxOffsetY = max(-insets.top, collectionView.contentSize.height + insets.bottom - collectionView.bounds.height)
 		collectionView.contentOffset.y = min(max(frame.minY - distanceFromTop - insets.top, -insets.top), maxOffsetY)
+		// Inside the transition’s animation, offset changes animate, which looks like the list scrolling.
+		let layer = collectionView.layer
+		for key in layer.animationKeys() ?? [] where (layer.animation(forKey: key) as? CAPropertyAnimation)?.keyPath == "bounds.origin" {
+			layer.removeAnimation(forKey: key)
+		}
 	}
 }
 
