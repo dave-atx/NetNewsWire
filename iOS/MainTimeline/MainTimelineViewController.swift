@@ -53,8 +53,6 @@ final class MainTimelineViewController: UIViewController, UndoableCommandRunner 
 	private var scrolledPastFooterHeight: CGFloat = 0
 	/// The article whose row was just swiped to change its status.
 	private var swipedArticleID: String?
-	/// The row to keep in place, and its distance from the top, while the sidebar shows or hides.
-	private var scrollAnchor: (article: Article, distanceFromTop: CGFloat)?
 	private lazy var feedTapGestureRecognizer = UITapGestureRecognizer(target: self, action: #selector(showFeedInspector(_:)))
 	private lazy var filterButton = UIBarButtonItem(image: Assets.Images.filter, style: .plain, target: self, action: #selector(toggleFilter(_:)))
 	private lazy var nextUnreadButton = UIBarButtonItem(image: Assets.Images.nextUnread, style: .plain, target: self, action: #selector(nextUnread(_:)))
@@ -277,9 +275,6 @@ final class MainTimelineViewController: UIViewController, UndoableCommandRunner 
 		super.viewDidLayoutSubviews()
 		updateToolbarProgressView()
 		updateNextUnreadFooterHeight()
-		if let scrollAnchor {
-			scrollArticle(scrollAnchor.article, toDistanceFromTop: scrollAnchor.distanceFromTop)
-		}
 		coordinator?.timelineDidLayout()
 	}
 
@@ -856,55 +851,6 @@ extension MainTimelineViewController {
 	/// when it changes.
 	func splitViewStateDidChange() {
 		updateVisibleCellConfigurations()
-	}
-
-	/// Showing or hiding the sidebar changes the timeline’s leading inset, so the list layout
-	/// goes back to estimated heights for rows that aren’t on screen. The content offset stays
-	/// the same, so a long timeline jumps. Keep the selected row, or else the top visible row,
-	/// where it was.
-	func preserveScrollPosition(alongside transitionCoordinator: UIViewControllerTransitionCoordinator?) {
-		guard isViewLoaded, let collectionView, let dataSource else {
-			return
-		}
-		let visibleBounds = collectionView.bounds.inset(by: collectionView.adjustedContentInset)
-		let indexPaths = (collectionView.indexPathsForSelectedItems ?? []) + collectionView.indexPathsForVisibleItems.sorted()
-		guard let indexPath = indexPaths.first(where: { collectionView.layoutAttributesForItem(at: $0)?.frame.intersects(visibleBounds) == true }),
-			  let article = dataSource.itemIdentifier(for: indexPath),
-			  let frame = collectionView.layoutAttributesForItem(at: indexPath)?.frame else {
-			return
-		}
-		let distanceFromTop = frame.minY - visibleBounds.minY
-		// Put the row back each time the timeline lays out at its new width, so no frame shows it moved.
-		scrollAnchor = (article, distanceFromTop)
-		let finish = { [weak self] in
-			self?.scrollArticle(article, toDistanceFromTop: distanceFromTop)
-			self?.scrollAnchor = nil
-		}
-		if let transitionCoordinator {
-			transitionCoordinator.animate(alongsideTransition: nil) { _ in
-				finish()
-			}
-		} else {
-			DispatchQueue.main.async(execute: finish)
-		}
-	}
-
-	private func scrollArticle(_ article: Article, toDistanceFromTop distanceFromTop: CGFloat) {
-		guard let collectionView, let indexPath = dataSource?.indexPath(for: article) else {
-			return
-		}
-		collectionView.layoutIfNeeded()
-		guard let frame = collectionView.layoutAttributesForItem(at: indexPath)?.frame else {
-			return
-		}
-		let insets = collectionView.adjustedContentInset
-		let maxOffsetY = max(-insets.top, collectionView.contentSize.height + insets.bottom - collectionView.bounds.height)
-		collectionView.contentOffset.y = min(max(frame.minY - distanceFromTop - insets.top, -insets.top), maxOffsetY)
-		// Inside the transition’s animation, offset changes animate, which looks like the list scrolling.
-		let layer = collectionView.layer
-		for key in layer.animationKeys() ?? [] where (layer.animation(forKey: key) as? CAPropertyAnimation)?.keyPath == "bounds.origin" {
-			layer.removeAnimation(forKey: key)
-		}
 	}
 }
 
