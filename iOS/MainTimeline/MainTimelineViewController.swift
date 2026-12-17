@@ -749,7 +749,7 @@ extension MainTimelineViewController {
 		updateVisibleCellConfigurations()
 	}
 
-	/// Showing or hiding the sidebar changes the timeline’s leading inset, so the list layout
+	/// Collapsing or expanding the split view changes the timeline’s width, so the list layout
 	/// goes back to estimated heights for rows that aren’t on screen. The content offset stays
 	/// the same, so a long timeline jumps. Keep the selected row, or else the top visible row,
 	/// where it was.
@@ -1003,32 +1003,16 @@ private extension MainTimelineViewController {
 
 			let section = NSCollectionLayoutSection.list(using: listConfig, layoutEnvironment: layoutEnvironment)
 
-			/// Note to future self: apply insets that affect cell width
-			/// calculations (leading swipe actions with sidebar visible)
-			let sidebarOverlapWidth = layoutEnvironment.container.contentInsets.leading
-			// The trailing safe area, such as the vertical bar on iPhone Duo’s outer screen in portrait.
-			let trailingOverlapWidth = layoutEnvironment.container.contentInsets.trailing
-			// container.contentSize includes the width under the sidebar.
-			let remainingWidth = layoutEnvironment.container.contentSize.width - sidebarOverlapWidth - trailingOverlapWidth
-			let leadingInset = remainingWidth > 0 ? sidebarOverlapWidth : 0
-			let trailingInset = remainingWidth > 0 ? trailingOverlapWidth : 0
-			section.contentInsets = NSDirectionalEdgeInsets(
-				top: 0,
-				leading: leadingInset,
-				bottom: 0,
-				trailing: trailingInset
-			)
-
 			for boundarySupplementaryItem in section.boundarySupplementaryItems {
 				// Plain lists pin footers to the visible area. The footer belongs after the last row.
 				boundarySupplementaryItem.pinToVisibleBounds = false
-				// The section’s inset doesn’t apply to the footer, so it gets its own, to keep it out from under the sidebar.
-				boundarySupplementaryItem.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: leadingInset, bottom: 0, trailing: trailingInset)
 			}
 
 			return section
 		}
-		layout.configuration.contentInsetsReference = .safeArea
+		// The collection view is pinned to the safe area’s leading and trailing edges, so the section doesn’t need insets.
+		// With .safeArea, the sidebar sliding in changes the insets by tiny fractions, and each change makes the layout re-estimate every row’s height, so the rows jump.
+		layout.configuration.contentInsetsReference = .none
 		collectionView?.collectionViewLayout = layout
 		collectionView?.backgroundColor = TimelineColors.background
 	}
