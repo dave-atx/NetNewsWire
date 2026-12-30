@@ -46,61 +46,61 @@ import RSCore
 
 	private static func globalKeyCommands() -> [UIKeyCommand] {
 		[
-			keyCommand(title: NSLocalizedString("Scroll or Go to Next Unread", comment: "Command"), action: #selector(AppCommandResponder.scrollOrGoToNextUnread(_:)), input: "\u{0020}"),
-			keyCommand(title: NSLocalizedString("Scroll Up", comment: "Command"), action: #selector(AppCommandResponder.scrollUp(_:)), input: "\u{0020}", modifiers: [.shift]),
-			keyCommand(title: NSLocalizedString("Go to Previous Unread", comment: "Command"), action: #selector(AppCommandResponder.goToPreviousUnread(_:)), input: "-"),
+			keyCommand(title: NSLocalizedString("Scroll or Go to Next Unread", comment: "Scroll or Go to Next Unread"), action: #selector(AppCommandResponder.scrollOrGoToNextUnread(_:)), input: "\u{0020}"),
+			keyCommand(title: NSLocalizedString("Scroll Up", comment: "Scroll Up"), action: #selector(AppCommandResponder.scrollUp(_:)), input: "\u{0020}", modifiers: [.shift]),
+			keyCommand(title: NSLocalizedString("Go to Previous Unread", comment: "Go to Previous Unread"), action: #selector(AppCommandResponder.goToPreviousUnread(_:)), input: "-"),
 			keyCommand(action: #selector(AppCommandResponder.nextUnread(_:)), input: "+"),
 			keyCommand(action: #selector(AppCommandResponder.nextUnread(_:)), input: "+", modifiers: [.shift]),
-			keyCommand(title: NSLocalizedString("Next Unread", comment: "Command"), action: #selector(AppCommandResponder.nextUnread(_:)), input: "n"),
-			keyCommand(title: NSLocalizedString("Mark Read", comment: "Command"), action: #selector(AppCommandResponder.toggleRead(_:)), input: "r"),
-			keyCommand(title: NSLocalizedString("Mark Unread", comment: "Command"), action: #selector(AppCommandResponder.toggleRead(_:)), input: "u"),
+			keyCommand(title: NSLocalizedString("Next Unread", comment: "Next Unread"), action: #selector(AppCommandResponder.nextUnread(_:)), input: "n"),
+			keyCommand(title: NSLocalizedString("Mark Read", comment: "command"), action: #selector(AppCommandResponder.toggleRead(_:)), input: "r"),
+			keyCommand(title: NSLocalizedString("Mark Unread", comment: "command"), action: #selector(AppCommandResponder.toggleRead(_:)), input: "u"),
 			keyCommand(title: NSLocalizedString("Mark All as Read", comment: "Command"), action: #selector(AppCommandResponder.markAllAsRead(_:)), input: "k"),
-			keyCommand(title: NSLocalizedString("Mark Unread and Go To Next Unread", comment: "Command"), action: #selector(AppCommandResponder.markUnreadAndGoToNextUnread(_:)), input: "m"),
-			keyCommand(title: NSLocalizedString("Mark All as Read in Timeline and Go To Next Unread", comment: "Command"), action: #selector(AppCommandResponder.markAllAsReadAndGoToNextUnread(_:)), input: "l"),
-			keyCommand(title: NSLocalizedString("Mark Older as Read", comment: "Command"), action: #selector(AppCommandResponder.markOlderArticlesAsRead(_:)), input: "o"),
+			keyCommand(title: NSLocalizedString("Mark Unread and Go To Next Unread", comment: "Mark Unread and Go To Next Unread"), action: #selector(AppCommandResponder.markUnreadAndGoToNextUnread(_:)), input: "m"),
+			keyCommand(title: NSLocalizedString("Mark All as Read in Timeline and Go To Next Unread", comment: "Mark All as Read in Timeline and Go To Next Unread"), action: #selector(AppCommandResponder.markAllAsReadAndGoToNextUnread(_:)), input: "l"),
+			keyCommand(title: NSLocalizedString("Mark Older as Read", comment: "Mark Older as Read"), action: #selector(AppCommandResponder.markOlderArticlesAsRead(_:)), input: "o"),
 			keyCommand(title: openInBrowserTitle, action: #selector(AppCommandResponder.openInBrowser(_:)), input: "b"),
-			keyCommand(title: NSLocalizedString("Open In App Browser", comment: "Command"), action: #selector(AppCommandResponder.openInAppBrowser(_:)), input: "\r"),
+			keyCommand(title: NSLocalizedString("Open In App Browser", comment: "Open In App Browser"), action: #selector(AppCommandResponder.openInAppBrowser(_:)), input: "\r"),
 			keyCommand(action: #selector(AppCommandResponder.openInBrowserUsingOppositeOfSettings(_:)), input: "\r", modifiers: [.shift]),
 			keyCommand(title: openInBrowserInvertedTitle, action: #selector(AppCommandResponder.openInBrowserUsingOppositeOfSettings(_:)), input: "b", modifiers: [.shift]),
-			keyCommand(title: NSLocalizedString("Go to Previous Feed", comment: "Command"), action: #selector(AppCommandResponder.goToPreviousSubscription(_:)), input: "a"),
-			keyCommand(title: NSLocalizedString("Go to Next Feed", comment: "Command"), action: #selector(AppCommandResponder.goToNextSubscription(_:)), input: "z"),
+			keyCommand(title: NSLocalizedString("Go to Previous Feed", comment: "Go to Previous Feed"), action: #selector(AppCommandResponder.goToPreviousSubscription(_:)), input: "a"),
+			keyCommand(title: NSLocalizedString("Go to Next Feed", comment: "Go to Next Feed"), action: #selector(AppCommandResponder.goToNextSubscription(_:)), input: "z"),
 			keyCommand(action: #selector(AppCommandResponder.toggleStarred(_:)), input: "s"),
-			keyCommand(title: NSLocalizedString("Go To Settings", comment: "Command"), action: #selector(AppCommandResponder.goToSettings(_:)), input: ",", modifiers: [.command])
+			keyCommand(title: NSLocalizedString("Go To Settings", comment: "Go To Settings"), action: #selector(AppCommandResponder.goToSettings(_:)), input: ",", modifiers: [.command])
 		]
 	}
 
 	private static func sidebarKeyCommands() -> [UIKeyCommand] {
 		[
-			keyCommand(title: NSLocalizedString("Select Next Up", comment: "Command"), action: #selector(AppCommandResponder.selectNextUp(_:)), input: UIKeyCommand.inputUpArrow),
-			keyCommand(title: NSLocalizedString("Select Next Down", comment: "Command"), action: #selector(AppCommandResponder.selectNextDown(_:)), input: UIKeyCommand.inputDownArrow),
+			keyCommand(title: NSLocalizedString("Select Next Up", comment: "Select Next Up"), action: #selector(AppCommandResponder.selectNextUp(_:)), input: UIKeyCommand.inputUpArrow),
+			keyCommand(title: NSLocalizedString("Select Next Down", comment: "Select Next Down"), action: #selector(AppCommandResponder.selectNextDown(_:)), input: UIKeyCommand.inputDownArrow),
 			keyCommand(action: #selector(AppCommandResponder.navigateToTimeline(_:)), input: "\t"),
-			keyCommand(title: NSLocalizedString("Navigate to Timeline", comment: "Command"), action: #selector(AppCommandResponder.navigateToTimeline(_:)), input: UIKeyCommand.inputRightArrow),
-			keyCommand(title: NSLocalizedString("Collapse Selected Row", comment: "Command"), action: #selector(AppCommandResponder.collapseSelectedRows(_:)), input: ","),
-			keyCommand(title: NSLocalizedString("Collapse Selected Row", comment: "Command"), action: #selector(AppCommandResponder.collapseSelectedRows(_:)), input: UIKeyCommand.inputLeftArrow, modifiers: [.command]),
-			keyCommand(title: NSLocalizedString("Expand Selected Row", comment: "Command"), action: #selector(AppCommandResponder.expandSelectedRows(_:)), input: "."),
-			keyCommand(title: NSLocalizedString("Expand Selected Row", comment: "Command"), action: #selector(AppCommandResponder.expandSelectedRows(_:)), input: UIKeyCommand.inputRightArrow, modifiers: [.command]),
-			keyCommand(title: NSLocalizedString("Collapse All", comment: "Command"), action: #selector(AppCommandResponder.collapseAllExceptForGroupItems(_:)), input: ";"),
+			keyCommand(title: NSLocalizedString("Navigate to Timeline", comment: "Navigate to Timeline"), action: #selector(AppCommandResponder.navigateToTimeline(_:)), input: UIKeyCommand.inputRightArrow),
+			keyCommand(title: NSLocalizedString("Collapse Selected Row", comment: "Collapse Selected Row"), action: #selector(AppCommandResponder.collapseSelectedRows(_:)), input: ","),
+			keyCommand(title: NSLocalizedString("Collapse Selected Row", comment: "Collapse Selected Row"), action: #selector(AppCommandResponder.collapseSelectedRows(_:)), input: UIKeyCommand.inputLeftArrow, modifiers: [.command]),
+			keyCommand(title: NSLocalizedString("Expand Selected Row", comment: "Expand Selected Row"), action: #selector(AppCommandResponder.expandSelectedRows(_:)), input: "."),
+			keyCommand(title: NSLocalizedString("Expand Selected Row", comment: "Expand Selected Row"), action: #selector(AppCommandResponder.expandSelectedRows(_:)), input: UIKeyCommand.inputRightArrow, modifiers: [.command]),
+			keyCommand(title: NSLocalizedString("Collapse All", comment: "Collapse All"), action: #selector(AppCommandResponder.collapseAllExceptForGroupItems(_:)), input: ";"),
 			keyCommand(action: #selector(AppCommandResponder.collapseAllExceptForGroupItems(_:)), input: UIKeyCommand.inputLeftArrow, modifiers: [.command, .alternate]),
-			keyCommand(title: NSLocalizedString("Expand All", comment: "Command"), action: #selector(AppCommandResponder.expandAll(_:)), input: "'"),
+			keyCommand(title: NSLocalizedString("Expand All", comment: "Expand All"), action: #selector(AppCommandResponder.expandAll(_:)), input: "'"),
 			keyCommand(action: #selector(AppCommandResponder.expandAll(_:)), input: UIKeyCommand.inputRightArrow, modifiers: [.command, .alternate]),
-			keyCommand(title: NSLocalizedString("Delete", comment: "Command"), action: #selector(AppCommandResponder.delete(_:)), input: "\u{8}")
+			keyCommand(title: NSLocalizedString("Delete", comment: "Delete button"), action: #selector(AppCommandResponder.delete(_:)), input: "\u{8}")
 		]
 	}
 
 	private static func timelineKeyCommands() -> [UIKeyCommand] {
 		[
-			keyCommand(title: NSLocalizedString("Select Next Up", comment: "Command"), action: #selector(AppCommandResponder.selectNextUp(_:)), input: UIKeyCommand.inputUpArrow),
-			keyCommand(title: NSLocalizedString("Select Next Down", comment: "Command"), action: #selector(AppCommandResponder.selectNextDown(_:)), input: UIKeyCommand.inputDownArrow),
-			keyCommand(title: NSLocalizedString("Navigate to Feeds", comment: "Command"), action: #selector(AppCommandResponder.navigateToSidebar(_:)), input: UIKeyCommand.inputLeftArrow),
-			keyCommand(title: NSLocalizedString("Navigate to Detail", comment: "Command"), action: #selector(AppCommandResponder.navigateToDetail(_:)), input: UIKeyCommand.inputRightArrow)
+			keyCommand(title: NSLocalizedString("Select Next Up", comment: "Select Next Up"), action: #selector(AppCommandResponder.selectNextUp(_:)), input: UIKeyCommand.inputUpArrow),
+			keyCommand(title: NSLocalizedString("Select Next Down", comment: "Select Next Down"), action: #selector(AppCommandResponder.selectNextDown(_:)), input: UIKeyCommand.inputDownArrow),
+			keyCommand(title: NSLocalizedString("Navigate to Feeds", comment: "Navigate to Feeds"), action: #selector(AppCommandResponder.navigateToSidebar(_:)), input: UIKeyCommand.inputLeftArrow),
+			keyCommand(title: NSLocalizedString("Navigate to Detail", comment: "Navigate to Detail"), action: #selector(AppCommandResponder.navigateToDetail(_:)), input: UIKeyCommand.inputRightArrow)
 		]
 	}
 
 	private static func detailKeyCommands() -> [UIKeyCommand] {
 		[
-			keyCommand(title: NSLocalizedString("Navigate to Timeline", comment: "Command"), action: #selector(AppCommandResponder.navigateToTimeline(_:)), input: UIKeyCommand.inputLeftArrow),
-			keyCommand(title: NSLocalizedString("Scroll Down", comment: "Command"), action: #selector(AppCommandResponder.scrollLineDown(_:)), input: UIKeyCommand.inputDownArrow),
-			keyCommand(title: NSLocalizedString("Scroll Up", comment: "Command"), action: #selector(AppCommandResponder.scrollLineUp(_:)), input: UIKeyCommand.inputUpArrow)
+			keyCommand(title: NSLocalizedString("Navigate to Timeline", comment: "Navigate to Timeline"), action: #selector(AppCommandResponder.navigateToTimeline(_:)), input: UIKeyCommand.inputLeftArrow),
+			keyCommand(title: NSLocalizedString("Scroll Down", comment: "Scroll Down"), action: #selector(AppCommandResponder.scrollLineDown(_:)), input: UIKeyCommand.inputDownArrow),
+			keyCommand(title: NSLocalizedString("Scroll Up", comment: "Scroll Up"), action: #selector(AppCommandResponder.scrollLineUp(_:)), input: UIKeyCommand.inputUpArrow)
 		]
 	}
 
@@ -144,12 +144,12 @@ extension AppCommands {
 	private static var openInBrowserTitle: String {
 		AppDefaults.useSystemBrowser ?
 			NSLocalizedString("Open in Browser", comment: "Command") :
-			NSLocalizedString("Open in NetNewsWire", comment: "Command")
+			NSLocalizedString("Open in NetNewsWire", comment: "Open in NetNewsWire")
 	}
 
 	private static var openInBrowserInvertedTitle: String {
 		AppDefaults.useSystemBrowser ?
-			NSLocalizedString("Open in NetNewsWire", comment: "Command") :
+			NSLocalizedString("Open in NetNewsWire", comment: "Open in NetNewsWire") :
 			NSLocalizedString("Open in Browser", comment: "Command")
 	}
 
@@ -178,13 +178,13 @@ extension AppCommands {
 		builder.insertChild(shareGroup, atStartOfMenu: .file)
 
 		let importExportGroup = UIMenu(title: "", options: .displayInline, children: [
-			menuCommand(title: NSLocalizedString("Import Subscriptions…", comment: "Command"), action: #selector(AppCommandResponder.importOPML(_:))),
-			menuCommand(title: NSLocalizedString("Export Subscriptions…", comment: "Command"), action: #selector(AppCommandResponder.exportOPML(_:)), input: "e", modifiers: [.command, .alternate])
+			menuCommand(title: NSLocalizedString("Import Subscriptions…", comment: "Import Subscriptions…"), action: #selector(AppCommandResponder.importOPML(_:))),
+			menuCommand(title: NSLocalizedString("Export Subscriptions…", comment: "Export Subscriptions…"), action: #selector(AppCommandResponder.exportOPML(_:)), input: "e", modifiers: [.command, .alternate])
 		])
 		builder.insertChild(importExportGroup, atStartOfMenu: .file)
 
 		let refreshGroup = UIMenu(title: "", options: .displayInline, children: [
-			menuCommand(title: NSLocalizedString("Refresh", comment: "Command"), action: #selector(AppCommandResponder.refresh(_:)), input: "r", modifiers: [.command])
+			menuCommand(title: NSLocalizedString("Refresh", comment: "Refresh"), action: #selector(AppCommandResponder.refresh(_:)), input: "r", modifiers: [.command])
 		])
 		builder.insertChild(refreshGroup, atStartOfMenu: .file)
 
@@ -198,7 +198,7 @@ extension AppCommands {
 	// MARK: - Find
 
 	fileprivate static func findMenu(_ builder: UIMenuBuilder) {
-		let articleSearch = menuCommand(title: NSLocalizedString("Article Search", comment: "Command"), action: #selector(AppCommandResponder.articleSearch(_:)), input: "f", modifiers: [.command, .alternate])
+		let articleSearch = menuCommand(title: NSLocalizedString("Article Search", comment: "Article Search"), action: #selector(AppCommandResponder.articleSearch(_:)), input: "f", modifiers: [.command, .alternate])
 
 		// Keep the system Find menu (Find, Find Next, Find Previous) for Find in Article,
 		// minus Find and Replace: articles aren’t editable, and its ⌥⌘F is Article Search’s.
@@ -207,11 +207,11 @@ extension AppCommands {
 				[articleSearch] + removingFindAndReplace(from: children)
 			}
 		} else {
-			let findMenu = UIMenu(title: NSLocalizedString("Find", comment: "Command"), identifier: findMenuIdentifier, children: [
+			let findMenu = UIMenu(title: NSLocalizedString("Find", comment: "Find"), identifier: findMenuIdentifier, children: [
 				articleSearch,
-				menuCommand(title: NSLocalizedString("Find in Article", comment: "Command"), action: #selector(UIResponderStandardEditActions.find(_:)), input: "f", modifiers: [.command]),
-				menuCommand(title: NSLocalizedString("Find Next", comment: "Command"), action: #selector(UIResponderStandardEditActions.findNext(_:)), input: "g", modifiers: [.command]),
-				menuCommand(title: NSLocalizedString("Find Previous", comment: "Command"), action: #selector(UIResponderStandardEditActions.findPrevious(_:)), input: "g", modifiers: [.command, .shift])
+				menuCommand(title: NSLocalizedString("Find in Article", comment: "Find in Article"), action: #selector(UIResponderStandardEditActions.find(_:)), input: "f", modifiers: [.command]),
+				menuCommand(title: NSLocalizedString("Find Next", comment: "Find Next"), action: #selector(UIResponderStandardEditActions.findNext(_:)), input: "g", modifiers: [.command]),
+				menuCommand(title: NSLocalizedString("Find Previous", comment: "Find Previous"), action: #selector(UIResponderStandardEditActions.findPrevious(_:)), input: "g", modifiers: [.command, .shift])
 			])
 			builder.insertChild(findMenu, atEndOfMenu: .edit)
 		}
@@ -233,17 +233,17 @@ extension AppCommands {
 	// MARK: - View
 
 	fileprivate static func viewMenu(_ builder: UIMenuBuilder, hasViewMenu: Bool) {
-		let sortByMenu = UIMenu(title: NSLocalizedString("Sort Articles By", comment: "Command"), identifier: sortByMenuIdentifier, children: [
-			menuCommand(title: NSLocalizedString("Newest Article on Top", comment: "Command"), action: #selector(AppCommandResponder.sortByNewestArticleOnTop(_:))),
-			menuCommand(title: NSLocalizedString("Oldest Article on Top", comment: "Command"), action: #selector(AppCommandResponder.sortByOldestArticleOnTop(_:)))
+		let sortByMenu = UIMenu(title: NSLocalizedString("Sort Articles By", comment: "Sort Articles By"), identifier: sortByMenuIdentifier, children: [
+			menuCommand(title: NSLocalizedString("Newest Article on Top", comment: "Sort direction"), action: #selector(AppCommandResponder.sortByNewestArticleOnTop(_:))),
+			menuCommand(title: NSLocalizedString("Oldest Article on Top", comment: "Sort direction"), action: #selector(AppCommandResponder.sortByOldestArticleOnTop(_:)))
 		])
 		let hideReadFeedsCommand = menuCommand(title: NSLocalizedString("Hide Read Feeds", comment: "Command"), action: #selector(AppCommandResponder.toggleReadFeedsFilter(_:)), input: "f", modifiers: [.command, .shift])
 
 		// Sidebar, then timeline, like the Mac View menu.
 		let timelineGroup = UIMenu(title: "", options: .displayInline, children: [
 			sortByMenu,
-			menuCommand(title: NSLocalizedString("Group by Feed", comment: "Command"), action: #selector(AppCommandResponder.groupByFeedToggled(_:))),
-			menuCommand(title: NSLocalizedString("Clean Up", comment: "Command"), action: #selector(AppCommandResponder.cleanUp(_:)), input: "'", modifiers: [.command]),
+			menuCommand(title: NSLocalizedString("Group by Feed", comment: "Group by Feed"), action: #selector(AppCommandResponder.groupByFeedToggled(_:))),
+			menuCommand(title: NSLocalizedString("Clean Up", comment: "Clean Up button"), action: #selector(AppCommandResponder.cleanUp(_:)), input: "'", modifiers: [.command]),
 			menuCommand(title: NSLocalizedString("Hide Read Articles", comment: "Command"), action: #selector(AppCommandResponder.toggleReadArticlesFilter(_:)), input: "h", modifiers: [.command, .shift])
 		])
 
@@ -257,7 +257,7 @@ extension AppCommands {
 			builder.insertChild(UIMenu(title: "", options: .displayInline, children: [hideReadFeedsCommand]), atStartOfMenu: .view)
 		} else {
 			let sidebarGroup = UIMenu(title: "", options: .displayInline, children: [hideReadFeedsCommand])
-			let viewMenu = UIMenu(title: NSLocalizedString("View", comment: "Command"), identifier: viewMenuIdentifier, children: [sidebarGroup, timelineGroup])
+			let viewMenu = UIMenu(title: NSLocalizedString("View", comment: "View"), identifier: viewMenuIdentifier, children: [sidebarGroup, timelineGroup])
 			builder.insertSibling(viewMenu, afterMenu: .edit)
 		}
 	}
@@ -265,14 +265,14 @@ extension AppCommands {
 	// MARK: - Go
 
 	fileprivate static func goMenu(_ builder: UIMenuBuilder, hasViewMenu: Bool) {
-		let nextUnreadCommand = menuCommand(title: NSLocalizedString("Next Unread", comment: "Command"), action: #selector(AppCommandResponder.nextUnread(_:)), input: "/", modifiers: [.command])
+		let nextUnreadCommand = menuCommand(title: NSLocalizedString("Next Unread", comment: "Next Unread"), action: #selector(AppCommandResponder.nextUnread(_:)), input: "/", modifiers: [.command])
 		let smartFeedsGroup = UIMenu(title: "", options: .displayInline, children: [
-			menuCommand(title: NSLocalizedString("Today", comment: "Command"), action: #selector(AppCommandResponder.goToToday(_:)), input: "1", modifiers: [.command]),
-			menuCommand(title: NSLocalizedString("All Unread", comment: "Command"), action: #selector(AppCommandResponder.goToAllUnread(_:)), input: "2", modifiers: [.command]),
-			menuCommand(title: NSLocalizedString("Starred", comment: "Command"), action: #selector(AppCommandResponder.goToStarred(_:)), input: "3", modifiers: [.command])
+			menuCommand(title: NSLocalizedString("Today", comment: "Today pseudo-feed title"), action: #selector(AppCommandResponder.goToToday(_:)), input: "1", modifiers: [.command]),
+			menuCommand(title: NSLocalizedString("All Unread", comment: "All Unread pseudo-feed title"), action: #selector(AppCommandResponder.goToAllUnread(_:)), input: "2", modifiers: [.command]),
+			menuCommand(title: NSLocalizedString("Starred", comment: "Starred"), action: #selector(AppCommandResponder.goToStarred(_:)), input: "3", modifiers: [.command])
 		])
 
-		let goMenu = UIMenu(title: NSLocalizedString("Go", comment: "Command"), identifier: goMenuIdentifier, children: [nextUnreadCommand, smartFeedsGroup])
+		let goMenu = UIMenu(title: NSLocalizedString("Go", comment: "Go"), identifier: goMenuIdentifier, children: [nextUnreadCommand, smartFeedsGroup])
 
 		if hasViewMenu {
 			builder.insertSibling(goMenu, afterMenu: .view)
@@ -299,13 +299,13 @@ extension AppCommands {
 		])
 
 		let readerGroup = UIMenu(title: "", options: .displayInline, children: [
-			menuCommand(title: NSLocalizedString("Show Reader View", comment: "Command"), action: #selector(AppCommandResponder.toggleReaderView(_:)), input: "r", modifiers: [.command, .shift]),
+			menuCommand(title: NSLocalizedString("Show Reader View", comment: "Show Reader View"), action: #selector(AppCommandResponder.toggleReaderView(_:)), input: "r", modifiers: [.command, .shift]),
 			menuCommand(title: openInBrowserTitle, action: #selector(AppCommandResponder.openArticleInBrowser(_:)), input: UIKeyCommand.inputRightArrow, modifiers: [.command]),
 			menuCommand(title: openInBrowserInvertedTitle, action: #selector(AppCommandResponder.openInBrowserUsingOppositeOfSettings(_:)), input: UIKeyCommand.inputRightArrow, modifiers: [.command, .shift]),
-			menuCommand(title: NSLocalizedString("Get Feed Info", comment: "Command"), action: #selector(AppCommandResponder.showFeedInspector(_:)), input: "i", modifiers: [.command])
+			menuCommand(title: NSLocalizedString("Get Feed Info", comment: "Get Feed Info"), action: #selector(AppCommandResponder.showFeedInspector(_:)), input: "i", modifiers: [.command])
 		])
 
-		let articleMenu = UIMenu(title: NSLocalizedString("Article", comment: "Command"), identifier: articleMenuIdentifier, children: [markGroup, starredGroup, readerGroup])
+		let articleMenu = UIMenu(title: NSLocalizedString("Article", comment: "Article"), identifier: articleMenuIdentifier, children: [markGroup, starredGroup, readerGroup])
 		builder.insertSibling(articleMenu, afterMenu: goMenuIdentifier)
 	}
 
@@ -316,7 +316,7 @@ extension AppCommands {
 			return
 		}
 		let currentActivityGroup = UIMenu(title: "", options: .displayInline, children: [
-			menuCommand(title: NSLocalizedString("Current Activity", comment: "Command"), action: #selector(AppCommandResponder.showCurrentActivity(_:)), input: "7", modifiers: [.command])
+			menuCommand(title: NSLocalizedString("Current Activity", comment: "Current Activity"), action: #selector(AppCommandResponder.showCurrentActivity(_:)), input: "7", modifiers: [.command])
 		])
 		builder.insertChild(currentActivityGroup, atStartOfMenu: .window)
 	}
