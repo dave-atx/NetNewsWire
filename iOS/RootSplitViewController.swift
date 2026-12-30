@@ -314,7 +314,10 @@ final class RootSplitViewController: UISplitViewController {
 	/// The open-in-browser commands work on the current article, or, with none selected,
 	/// on the selected feed's home page.
 	private var hasSomethingToOpen: Bool {
-		coordinator.currentArticle != nil || coordinator.currentFeedHomePageURL != nil
+		if let currentArticle = coordinator.currentArticle {
+			return currentArticle.preferredURL != nil
+		}
+		return coordinator.currentFeedHomePageURL != nil
 	}
 
 	override func canPerformAction(_ action: Selector, withSender sender: Any?) -> Bool {
@@ -325,16 +328,24 @@ final class RootSplitViewController: UISplitViewController {
 		}
 
 		switch action {
-		case #selector(toggleRead(_:)), #selector(toggleStarred(_:)),
-			 #selector(markUnreadAndGoToNextUnread(_:)), #selector(toggleReaderView(_:)),
+		case #selector(addNewFeed(_:)), #selector(addNewFolder(_:)):
+			return !AccountManager.shared.activeAccounts.isEmpty
+		case #selector(toggleStarred(_:)), #selector(markUnreadAndGoToNextUnread(_:)),
 			 #selector(find(_:)), #selector(findNext(_:)), #selector(findPrevious(_:)):
 			return coordinator.currentArticle != nil
+		case #selector(toggleRead(_:)):
+			guard let currentArticle = coordinator.currentArticle else {
+				return false
+			}
+			return !currentArticle.status.read || currentArticle.isAvailableToMarkUnread
+		case #selector(toggleReaderView(_:)):
+			return coordinator.currentArticle?.preferredLink != nil && !AppDefaults.isDeveloperBuild
 		case #selector(shareArticle(_:)):
 			return coordinator.currentArticle?.preferredLink != nil
 		case #selector(openArticleInBrowser(_:)):
-			return coordinator.currentArticle != nil && coordinator.canOpenBrowser()
+			return coordinator.currentArticle?.preferredURL != nil && coordinator.canOpenBrowser()
 		case #selector(openInBrowserUsingOppositeOfSettings(_:)):
-			return coordinator.currentArticle != nil && coordinator.canOpenBrowser(invertBrowserPreference: true)
+			return coordinator.currentArticle?.preferredURL != nil && coordinator.canOpenBrowser(invertBrowserPreference: true)
 		case #selector(openInBrowser(_:)):
 			return hasSomethingToOpen && coordinator.canOpenBrowser()
 		case #selector(openInAppBrowser(_:)):
@@ -395,6 +406,8 @@ final class RootSplitViewController: UISplitViewController {
 			command.title = coordinator.currentArticle?.status.starred ?? false ?
 				NSLocalizedString("Mark as Unstarred", comment: "Command") :
 				NSLocalizedString("Mark as Starred", comment: "Command")
+		case #selector(toggleReaderView(_:)):
+			command.state = coordinator.isShowingReaderView ? .on : .off
 		case #selector(groupByFeedToggled(_:)):
 			command.state = AppDefaults.timelineGroupByFeed ? .on : .off
 		case #selector(sortByNewestArticleOnTop(_:)):

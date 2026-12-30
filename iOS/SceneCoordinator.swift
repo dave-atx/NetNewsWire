@@ -575,6 +575,11 @@ struct SidebarItemNode: Hashable, Sendable {
 	}
 
 	func showSearch() {
+		// Clearing the feed selection would also clear the search results.
+		guard !isSearching else {
+			mainTimelineViewController?.focusSearch()
+			return
+		}
 		selectSidebarItem(indexPath: nil) {
 			self.rootSplitViewController.showColumn(.supplementary)
 			DispatchQueue.main.asyncAfter(deadline: .now()) {
@@ -1695,11 +1700,15 @@ struct SidebarItemNode: Hashable, Sendable {
 		articleViewController?.showActivityDialog(self)
 	}
 
+	var isShowingReaderView: Bool {
+		articleViewController?.currentState?.isShowingExtractedArticle ?? false
+	}
+
 	func toggleReaderViewForCurrentArticle() {
 		guard currentArticle != nil else {
 			return
 		}
-		articleViewController?.toggleReaderView()
+		articleViewController?.toggleArticleExtractor(self)
 	}
 
 	func toggleRead(_ article: Article) {

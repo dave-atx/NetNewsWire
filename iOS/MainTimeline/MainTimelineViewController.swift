@@ -376,6 +376,10 @@ final class MainTimelineViewController: UIViewController, UndoableCommandRunner 
 		}
 	}
 
+	func focusSearch() {
+		navigationItem.searchController?.searchBar.becomeFirstResponder()
+	}
+
 	func showSearchAll() {
 		navigationItem.searchController?.isActive = true
 		navigationItem.searchController?.searchBar.selectedScopeButtonIndex = 1
@@ -526,19 +530,6 @@ final class MainTimelineViewController: UIViewController, UndoableCommandRunner 
 
 		if let source = sender as? UIBarButtonItem {
 			MarkAsReadAlertController.confirm(self, confirmTitle: title, sourceType: source) { [weak self] in
-				self?.coordinator?.markAsReadAndShowSidebar(articlesToMark)
-			}
-		}
-
-		if sender is UIKeyCommand {
-			guard let collectionView else {
-				return
-			}
-			guard let indexPath = collectionView.indexPathsForSelectedItems?.first, let contentView = collectionView.cellForItem(at: indexPath)?.contentView else {
-				return
-			}
-
-			MarkAsReadAlertController.confirm(self, confirmTitle: title, sourceType: contentView) { [weak self] in
 				self?.coordinator?.markAsReadAndShowSidebar(articlesToMark)
 			}
 		}
