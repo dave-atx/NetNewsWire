@@ -187,7 +187,7 @@
       "comment" : "Article content records header"
     },
     "Article Search" : {
-      "comment" : "Command"
+      "comment" : "Article Search"
     },
     "Article Theme" : {
       "comment" : "Article Theme"
@@ -301,10 +301,10 @@
       "comment" : "Collapse"
     },
     "Collapse All" : {
-      "comment" : "Command"
+      "comment" : "Collapse All"
     },
     "Collapse Selected Row" : {
-      "comment" : "Command"
+      "comment" : "Collapse Selected Row"
     },
     "Collapsed" : {
       "comment" : "Collapsed"
@@ -353,7 +353,7 @@
       "comment" : "Credentials"
     },
     "Current Activity" : {
-      "comment" : "Command\nCurrent Activity"
+      "comment" : "Current Activity"
     },
     "Current Activity Help" : {
       "comment" : "Help link"
@@ -506,10 +506,10 @@
       "comment" : "Expand"
     },
     "Expand All" : {
-      "comment" : "Command"
+      "comment" : "Expand All"
     },
     "Expand Selected Row" : {
-      "comment" : "Command"
+      "comment" : "Expand Selected Row"
     },
     "Expanded" : {
       "comment" : "Expanded"
@@ -521,7 +521,7 @@
       "comment" : "Export Subscriptions"
     },
     "Export Subscriptions…" : {
-      "comment" : "Command"
+      "comment" : "Export Subscriptions…"
     },
     "Export to:" : {
       "comment" : "Export OPML"
@@ -566,13 +566,19 @@
       "comment" : "Filter Read Feeds"
     },
     "Find" : {
-      "comment" : "Command"
+      "comment" : "Find"
     },
     "Find in Article" : {
-      "comment" : "Command\nFind in Article"
+      "comment" : "Find in Article"
+    },
+    "Find Next" : {
+      "comment" : "Find Next"
     },
     "Find out more" : {
       "comment" : "Find out more"
+    },
+    "Find Previous" : {
+      "comment" : "Find Previous"
     },
     "Find Out More" : {
       "comment" : "Find Out More"
@@ -620,22 +626,22 @@
       "comment" : "Get Info"
     },
     "Go" : {
-      "comment" : "Command"
+      "comment" : "Go"
     },
     "Go to Feed" : {
       "comment" : "Go to Feed"
     },
     "Go to Next Feed" : {
-      "comment" : "Command"
+      "comment" : "Go to Next Feed"
     },
     "Go to Previous Feed" : {
-      "comment" : "Command"
+      "comment" : "Go to Previous Feed"
     },
     "Go to Previous Unread" : {
-      "comment" : "Command"
+      "comment" : "Go to Previous Unread"
     },
     "Go To Settings" : {
-      "comment" : "Command"
+      "comment" : "Go To Settings"
     },
     "Gradient" : {
       "comment" : "Gradient"
@@ -725,7 +731,7 @@
       "comment" : "Import Subscriptions"
     },
     "Import Subscriptions…" : {
-      "comment" : "Command"
+      "comment" : "Import Subscriptions…"
     },
     "Import Theme" : {
       "comment" : "Import Theme"
@@ -823,7 +829,7 @@
       "comment" : "Command"
     },
     "Mark All as Read in Timeline and Go To Next Unread" : {
-      "comment" : "Command"
+      "comment" : "Mark All as Read in Timeline and Go To Next Unread"
     },
     "Mark Article Unread" : {
       "comment" : "Mark Article Unread"
@@ -844,7 +850,7 @@
       "comment" : "Command"
     },
     "Mark Older as Read" : {
-      "comment" : "Command"
+      "comment" : "Mark Older as Read"
     },
     "Mark Read" : {
       "comment" : "command"
@@ -856,7 +862,7 @@
       "comment" : "command"
     },
     "Mark Unread and Go To Next Unread" : {
-      "comment" : "Command"
+      "comment" : "Mark Unread and Go To Next Unread"
     },
     "Mark Unstarred" : {
       "comment" : "command"
@@ -904,13 +910,13 @@
 
     },
     "Navigate to Detail" : {
-      "comment" : "Command"
+      "comment" : "Navigate to Detail"
     },
     "Navigate to Feeds" : {
-      "comment" : "Command"
+      "comment" : "Navigate to Feeds"
     },
     "Navigate to Timeline" : {
-      "comment" : "Command"
+      "comment" : "Navigate to Timeline"
     },
     "NetNewsWire 7 is dedicated to everyone working to save democracy in the United States and around the world." : {
       "comment" : "A dedication to those working to save democracy.",
@@ -1014,7 +1020,7 @@
       "comment" : "Command"
     },
     "Open In App Browser" : {
-      "comment" : "Command"
+      "comment" : "Open In App Browser"
     },
     "Open in Browser" : {
       "comment" : "Command"
@@ -1026,7 +1032,7 @@
       "comment" : "Open in Browser in Foreground menu item title"
     },
     "Open in NetNewsWire" : {
-      "comment" : "Command"
+      "comment" : "Open in NetNewsWire"
     },
     "Open Links in NetNewsWire" : {
       "comment" : "Open Links in NetNewsWire"
@@ -1182,7 +1188,7 @@
       "comment" : "Scroll Down"
     },
     "Scroll or Go to Next Unread" : {
-      "comment" : "Command"
+      "comment" : "Scroll or Go to Next Unread"
     },
     "Scroll Up" : {
       "comment" : "Scroll Up"
@@ -1209,10 +1215,10 @@
       "comment" : "Command"
     },
     "Select Next Down" : {
-      "comment" : "Command"
+      "comment" : "Select Next Down"
     },
     "Select Next Up" : {
-      "comment" : "Command"
+      "comment" : "Select Next Up"
     },
     "Selected - Filter Read Feeds" : {
       "comment" : "Selected - Filter Read Feeds"
@@ -1287,7 +1293,7 @@
       "comment" : "Command"
     },
     "Show Reader View" : {
-      "comment" : "Command\nShow Reader View"
+      "comment" : "Show Reader View"
     },
     "Show Sidebar" : {
       "comment" : "Command"
@@ -1377,7 +1383,7 @@
       "comment" : "Some content, such as videos and embedded social media posts, may require JavaScript to work correctly."
     },
     "Sort Articles By" : {
-      "comment" : "Command"
+      "comment" : "Sort Articles By"
     },
     "Sort Oldest to Newest" : {
       "comment" : "Sort Oldest to Newest"
@@ -1656,7 +1662,7 @@
       "comment" : "Validate Feed"
     },
     "View" : {
-      "comment" : "Command"
+      "comment" : "View"
     },
     "Waiting for access to Feedly" : {
       "comment" : "Alert title when adding a Feedly account and waiting for authorization from the user."
