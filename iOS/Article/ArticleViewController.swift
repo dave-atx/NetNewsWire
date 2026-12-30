@@ -415,10 +415,6 @@ final class ArticleViewController: UIViewController {
 		currentWebViewController?.showActivityDialog(popOverBarButtonItem: actionBarButtonItem)
 	}
 
-	func toggleReaderView() {
-		currentWebViewController?.toggleArticleExtractor()
-	}
-
 	// MARK: Keyboard Shortcuts
 
 	@objc func navigateToTimeline(_ sender: Any?) {
@@ -505,9 +501,9 @@ extension ArticleViewController {
 		if action == #selector(find(_:)) || action == #selector(findNext(_:)) || action == #selector(findPrevious(_:)) {
 			return currentWebViewController?.findInteraction != nil
 		}
-		// Menu items and key commands for this go on to RootSplitViewController,
-		// which disables it with no article selected and keeps its title current.
-		if sender is UICommand, action == #selector(toggleRead(_:)) {
+		// Menu items and key commands for these go on to RootSplitViewController,
+		// which disables them when they're unavailable and keeps their titles current.
+		if sender is UICommand, action == #selector(toggleRead(_:)) || action == #selector(nextUnread(_:)) {
 			return false
 		}
 		return super.canPerformAction(action, withSender: sender)
