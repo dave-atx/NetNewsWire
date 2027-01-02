@@ -41,6 +41,8 @@ final class MainTimelineViewController: UIViewController, UndoableCommandRunner 
 	private var articlesPendingMarkReadOnScroll = [Article]()
 	/// When marking read on scroll, the footer after the last row is as tall as the area between the navigation bar and the toolbar, so every row can scroll under the navigation bar.
 	private var scrollPastFooterHeight: CGFloat = 0
+	/// The row to keep in place after the split view collapses or expands, until something else scrolls the timeline.
+	private var scrollAnchor: (article: Article, distanceFromTop: CGFloat)?
 	/// The article whose row was just swiped to change its status.
 	private var swipedArticleID: String?
 	private lazy var feedTapGestureRecognizer = UITapGestureRecognizer(target: self, action: #selector(showFeedInspector(_:)))
@@ -239,6 +241,7 @@ final class MainTimelineViewController: UIViewController, UndoableCommandRunner 
 		super.viewDidLayoutSubviews()
 		updateToolbarProgressView()
 		updateScrollPastFooterHeight()
+		restoreScrollAnchor()
 		coordinator?.timelineDidLayout()
 	}
 
@@ -341,6 +344,7 @@ final class MainTimelineViewController: UIViewController, UndoableCommandRunner 
 			if indexPaths.contains(indexPath) {
 				return
 			}
+			scrollAnchor = nil
 			collectionView.selectItemAndScrollIfNotVisible(at: indexPath, animations: animations)
 		} else {
 			collectionView.selectItem(at: nil, animated: animations.contains(.select), scrollPosition: .centeredVertically)
@@ -556,10 +560,17 @@ extension MainTimelineViewController: UICollectionViewDelegate {
 	/// The navigation bar’s and toolbar’s heights can change.
 	func scrollViewDidChangeAdjustedContentInset(_ scrollView: UIScrollView) {
 		updateScrollPastFooterHeight()
+		restoreScrollAnchor()
+	}
+
+	func scrollViewShouldScrollToTop(_ scrollView: UIScrollView) -> Bool {
+		scrollAnchor = nil
+		return true
 	}
 
 	/// Rows scrolled past in an earlier drag get marked even if this drag brings them back into view.
 	func scrollViewWillBeginDragging(_ scrollView: UIScrollView) {
+		scrollAnchor = nil
 		markPendingArticlesRead()
 	}
 
@@ -744,30 +755,32 @@ extension MainTimelineViewController {
 	/// Collapsing or expanding the split view changes the timeline’s width, so the list layout
 	/// goes back to estimated heights for rows that aren’t on screen. The content offset stays
 	/// the same, so a long timeline jumps. Keep the selected row, or else the top visible row,
-	/// where it was.
-	func preserveScrollPosition(alongside transitionCoordinator: UIViewControllerTransitionCoordinator?) {
-		guard isViewLoaded, let collectionView, let dataSource else {
+	/// where it was. An article can cover the timeline, which then doesn’t get its new width
+	/// until it’s back on screen, so this lasts until something else scrolls the timeline.
+	func preserveScrollPosition() {
+		guard scrollAnchor == nil, isViewLoaded, let collectionView, let dataSource else {
 			return
 		}
 		let visibleBounds = collectionView.bounds.inset(by: collectionView.adjustedContentInset)
+		guard visibleBounds.minY > 0 else {
+			return
+		}
 		let indexPaths = (collectionView.indexPathsForSelectedItems ?? []) + collectionView.indexPathsForVisibleItems.sorted()
 		guard let indexPath = indexPaths.first(where: { collectionView.layoutAttributesForItem(at: $0)?.frame.intersects(visibleBounds) == true }),
 			  let article = dataSource.itemIdentifier(for: indexPath),
 			  let frame = collectionView.layoutAttributesForItem(at: indexPath)?.frame else {
 			return
 		}
-		let distanceFromTop = frame.minY - visibleBounds.minY
-		if let transitionCoordinator {
-			transitionCoordinator.animate(alongsideTransition: { [weak self] _ in
-				self?.scrollArticle(article, toDistanceFromTop: distanceFromTop)
-			}, completion: { [weak self] _ in
-				self?.scrollArticle(article, toDistanceFromTop: distanceFromTop)
-			})
-		} else {
-			DispatchQueue.main.async { [weak self] in
-				self?.scrollArticle(article, toDistanceFromTop: distanceFromTop)
-			}
+		scrollAnchor = (article, frame.minY - visibleBounds.minY)
+	}
+
+	private func restoreScrollAnchor() {
+		guard let scrollAnchor else {
+			return
 		}
+		scrollArticle(scrollAnchor.article, toDistanceFromTop: scrollAnchor.distanceFromTop)
+		// That may have brought in rows that hadn’t been measured yet.
+		scrollArticle(scrollAnchor.article, toDistanceFromTop: scrollAnchor.distanceFromTop)
 	}
 
 	private func scrollArticle(_ article: Article, toDistanceFromTop distanceFromTop: CGFloat) {
@@ -1189,6 +1202,11 @@ private extension MainTimelineViewController {
 		}
 
 		updateNoUnreadArticlesView()
+
+		// Switching feeds empties the timeline first.
+		if articles?.isEmpty ?? true {
+			scrollAnchor = nil
+		}
 
 		var snapshot = NSDiffableDataSourceSnapshot<Int, Article>()
 		snapshot.appendSections([0])
