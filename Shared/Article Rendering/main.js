@@ -217,6 +217,10 @@ let scrollAnchorElement = null;
 let scrollAnchorFraction = 0;
 let scrollAnchorOffset = 0;
 
+// Where restoreScrollAnchor left the article. Until something else scrolls it, the anchor
+// stays: near the end of an article the restore can stop short of the reader's place.
+let restoredScrollY = null;
+
 const scrollAnchorSampleSpacing = 16;
 
 // False for a container hit in the gap between blocks: it has element children
@@ -253,6 +257,10 @@ function findScrollAnchorElement() {
 }
 
 function recordScrollAnchor() {
+	if (restoredScrollY !== null && Math.abs(window.scrollY - restoredScrollY) <= 1) {
+		return;
+	}
+	restoredScrollY = null;
 	scrollAnchorElement = findScrollAnchorElement();
 	if (!scrollAnchorElement) {
 		return;
@@ -269,6 +277,7 @@ function restoreScrollAnchor() {
 	}
 	const rect = scrollAnchorElement.getBoundingClientRect();
 	window.scrollTo(0, window.scrollY + rect.top + scrollAnchorFraction * rect.height + scrollAnchorOffset);
+	restoredScrollY = window.scrollY;
 }
 
 function error() {
