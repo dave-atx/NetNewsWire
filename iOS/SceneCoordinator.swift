@@ -2094,7 +2094,7 @@ extension SceneCoordinator {
 		guard !isUsingCompactNavigation else {
 			return
 		}
-		mainTimelineViewController?.preserveScrollPosition(alongside: rootSplitViewController.transitionCoordinator)
+		mainTimelineViewController?.preserveScrollPosition()
 
 		for navigationController in columnNavigationControllers.values {
 			navigationController.setViewControllers([], animated: false)
@@ -2106,7 +2106,7 @@ extension SceneCoordinator {
 		guard isUsingCompactNavigation else {
 			return
 		}
-		mainTimelineViewController?.preserveScrollPosition(alongside: rootSplitViewController.transitionCoordinator)
+		mainTimelineViewController?.preserveScrollPosition()
 
 		compactNavigationController.setViewControllers([], animated: false)
 		// A full-screen article may have left the bar hidden.
